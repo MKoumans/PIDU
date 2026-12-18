@@ -1,0 +1,33 @@
+# Artifacts: generated locally or downloaded with `python -m pidu.hub download`
+data/datasets/
+data/labels/
+data/experimental_data/STO/
+models/
+outputs/
+research/**/output-*/
+reproduction/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Editors / local tooling
+.idea/
+.vscode/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# Test artefacts
+tests/data/images/

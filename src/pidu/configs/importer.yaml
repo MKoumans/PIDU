@@ -1,0 +1,16 @@
+usecase2:
+  trained_ds: usecase2/case2_train_n2_14_wsn
+  systems:
+    system1: {to_clamp: true}
+    system2: {to_clamp: false}
+  dir_subdir: STO
+  fitted_params:
+    system1: fit_sto_transmission_dook1.xlsx
+    system2: fit_sto_transmission_dook2.xlsx
+  mappings:
+    system1: mapping_system1_w0[125.0_600.0]_wp[50.0_700.0]_g[0.5_30.0].xlsx
+    system2: mapping_system1_w0[125.0_600.0]_wp[50.0_700.0]_g[0.5_30.0].xlsx
+  load_kwargs:
+    forced_scale:
+      system1: [[1, 0]]
+  save_as: usecase2/case2_experimental

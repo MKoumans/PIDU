@@ -1,0 +1,44 @@
+model: PIDU
+epochs: 100
+debug: false
+verbose: 1
+headless: false
+
+load_ds: usecase{usecase}/case{usecase}_{ds_name}_n2_{number}
+ds_sizes: [14, 10, 10]
+exp_ds: false
+nwsn: false
+noise_free: false
+wgn: 0.0
+
+unfolds: 3
+optimisation_mode: scale-optics-type
+optimiser: adamw
+optimiser_algo: base
+lr: 1.0e-4
+betas: [0.9, 0.999]
+eps: 1.0e-4
+weight_decay: 1.0
+clip_grad_norm: 1.0
+loss_alpha: 0.05
+
+scheduler_type: StepLR
+scheduler_step_size1: 10
+scheduler_gamma1: 0.95
+
+init_mode: xavier
+initialiser: xavier
+batch_size: 256
+shuffle: true
+track_gradient: false
+mixed_precision: false
+cnn_size: 1.0
+
+run_folder: null
+save_idx: []
+output_name: loss
+trail_id: null
+model_id: null
+seed: 199
+evaluate: false
+checkpoint: last

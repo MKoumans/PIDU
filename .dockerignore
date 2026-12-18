@@ -1,0 +1,11 @@
+.git/
+data/datasets/
+data/labels/
+models/
+outputs/
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/

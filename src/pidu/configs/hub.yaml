@@ -1,0 +1,109 @@
+data_repo: MKoumans/pidu-data
+model_repo: MKoumans/pidu-optical-parameter-extraction
+usecases: [1, 2]
+trail: 1
+
+experiments:
+  1: main
+  2: ablation-noise/white
+  3: ablation-noise/none
+  4: ablation-noise/profile
+  11: sweep-unfolds
+  21: sweep-cnn-size
+
+cnn_sizes:
+  1: 0p10
+  2: 0p25
+  3: 0p50
+  4: 1p00
+
+exclude:
+  - '*png_unfolds_exp*'
+  - '*/test_val_*.png'
+  - '*/test_test_*.png'
+
+released_seeds:
+  1: {CNN: 0, DU: 0, PIDU: 0}
+  2: {CNN: 0, DU: 0, PIDU: 0}
+
+released_checkpoint:
+  1: last
+  2: last
+
+run_trails:
+  CNN: [1]
+  DU: [1]
+  PIDU: [1, 2, 3, 4]
+
+lma_schemes:
+  - baseline
+  - noisy
+  - noisy10
+  - noisy20
+  - random
+
+paper_datasets:
+  1:
+    - data/datasets/usecase1/case1_train_n2_14_nwsn.npz
+    - data/datasets/usecase1/case1_val_n2_10_nwsn.npz
+    - data/datasets/usecase1/case1_test_n2_10_nwsn.npz
+  2:
+    - data/datasets/usecase2/case2_train_n2_14_wsn.npz
+    - data/datasets/usecase2/case2_val_n2_10_wsn.npz
+    - data/datasets/usecase2/case2_test_n2_10_wsn.npz
+
+sweep_datasets:
+  - data/datasets/usecase1/case1_train_n2_14_nwsn_sweeps.npz
+  - data/datasets/usecase1/case1_val_n2_10_nwsn_sweeps.npz
+  - data/datasets/usecase1/case1_test_n2_10_nwsn_sweeps.npz
+
+retired_datasets:
+  1:
+    - data/datasets/usecase1/case1_train_n2_14.npz
+    - data/datasets/usecase1/case1_val_n2_10.npz
+    - data/datasets/usecase1/case1_test_n2_10.npz
+    - data/datasets/usecase1/case1_train_n2_12_nwsn.npz
+  2:
+    - data/datasets/usecase2/case2_train_n2_14_nwsn.npz
+    - data/datasets/usecase2/case2_val_n2_10_nwsn.npz
+    - data/datasets/usecase2/case2_test_n2_10_nwsn.npz
+
+default_artifacts:
+  - data
+  - experimental
+  - lma
+  - runs
+  - loss
+  - history
+  - models
+
+experimental_files:
+  all:
+    - data/experimental_data/STO/**
+    - data/datasets/usecase2/case2_experimental.npz
+  metrics:
+    - data/datasets/usecase2/case2_experimental.npz
+
+sweep_patterns:
+  - outputs/case1/runs/loss_PIDU_unfolds_*_011.txt
+  - outputs/case1/runs/loss_CNN_size_*_021.txt
+  - outputs/case1/outputs/loss_PIDU_unfolds_*_011/test_test/*
+  - outputs/case1/outputs/loss_CNN_size_*_021/test_test/*
+  - models/usecase1/sweep-unfolds/PIDU-unfolds?-seed?.pt
+  - models/usecase1/sweep-cnn-size/CNN-size????-seed?.pt
+
+metrics_files:
+  lma:
+    - gt.xlsx
+    - output.xlsx
+    - last_unfold.xlsx
+    - res_dis_percentage.xlsx
+  runs:
+    - last_unfold.xlsx
+    - res_dis_percentage.xlsx
+  loss:
+    - loss_system1.xlsx
+    - loss_matrix.xlsx
+  eval_split:
+    1: test_test
+    2: test_exp
