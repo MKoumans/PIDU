@@ -45,10 +45,12 @@ Steps 1–3 can also be run in one command with `bash paper/run.sh`.
 
 | Paper item | Output path |
 | --- | --- |
-| Fig. 2 & Table S4 (MAPE, precision/recall, timings) | `outputs/fig-summary/figure-summary.{pdf,png}`, `scripts/figure_summary_data.csv` |
+| Fig. 2 & Table S4 (MAPE, precision/recall, timings) | `outputs/fig-summary/figure-summary.{pdf,png}`, `outputs/fig-summary/figure_summary_data.csv` |
 | Fig. 3a (Case 1 loss curves) | `outputs/case1/figures/usecase1_loss_comparison.{pdf,png}` |
 | Fig. 5a/b (Case 2 loss curves) | `outputs/case2/figures/usecase2_loss_comparison.{pdf,png}` |
 | Fig. S9 (TRF initialisations) | `outputs/fig-s9/fig_s9_p_init.{pdf,png}` |
+| Fig. S7 (unfolds sweep) | `outputs/fig-s7/fig_s7_unfolds.{pdf,png}` |
+| Fig. S8 (CNN-size sweep) | `outputs/fig-s8/case1/fig_s8_cnn_size.{pdf,png}` |
 | Fig. S11 (SrTiO₃ soft-mode tracking) | `outputs/case2/figures/usecase2_parameter_tracking.png` |
 | Supporting figure data (spectra, distributions, per-seed losses) | `outputs/case<N>/figures/usecase<N>_*.xlsx` |
 

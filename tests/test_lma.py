@@ -183,7 +183,7 @@ class TestLevenbergMarquardt(unittest.TestCase):
                     'fitting_time': 0.001,
                     'debug_y': {},
                 }
-                return np.array(initial_params, copy=True), history
+                return np.asarray(initial_params).copy(), history
 
         fake_mask = {'system1': torch.zeros((1, 14), dtype=torch.float32)}
 
@@ -273,7 +273,7 @@ class TestLevenbergMarquardt(unittest.TestCase):
                     'fitting_time': 0.001,
                     'debug_y': {},
                 }
-                return np.array(initial_params, copy=True), history
+                return np.asarray(initial_params).copy(), history
 
         with mock.patch.object(lma_mod, 'TmMethodWrapper', FakeWrapper), \
             mock.patch.object(lma_mod, 'LevenbergMarquardt', FakeOptimizer), \

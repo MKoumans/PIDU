@@ -8,8 +8,9 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_DATA = HERE / 'figure_summary_data.csv'
 DEFAULT_OUT = HERE.parent / 'outputs' / 'fig-summary'
+GENERATED_DATA = DEFAULT_OUT / 'figure_summary_data.csv'
+DEFAULT_DATA = GENERATED_DATA if GENERATED_DATA.exists() else HERE / 'figure_summary_data.csv'
 CASE_TITLES = {1: '(a) Case 1: numerical', 2: '(b) Case 2: experimental'}
 XLIM, YLIM, CLIP_Y = (3e-3, 1e5), (2.0, 100.0), 72.0
 STYLE = {
