@@ -215,12 +215,24 @@ class TestTmMethodFunctionality(unittest.TestCase):
                     ax[0, 0].plot(wn, n_real[layer_index], label='True')
                     ax[0, 0].plot(wn, n_fit_real[layer_index], label='Fit')
                     ax[1, 0].plot(wn, n_fit_real[layer_index] - n_real[layer_index], label='Diff')
-                    ax[2, 0].plot(wn, (n_fit_real[layer_index] - n_real[layer_index])/n_real[layer_index], label='Rel. Diff')
+                    rel_diff_real = np.divide(
+                        n_fit_real[layer_index] - n_real[layer_index],
+                        n_real[layer_index],
+                        out=np.full_like(n_real[layer_index], np.nan, dtype=float),
+                        where=n_real[layer_index] != 0,
+                    )
+                    ax[2, 0].plot(wn, rel_diff_real, label='Rel. Diff')
                     # IMAG
                     ax[0, 1].plot(wn, n_imag[layer_index], label='True')
                     ax[0, 1].plot(wn, n_fit_imag[layer_index], label='Fit')
                     ax[1, 1].plot(wn, n_fit_imag[layer_index] - n_imag[layer_index], label='Diff')
-                    ax[2, 1].plot(wn, (n_fit_imag[layer_index] - n_imag[layer_index])/n_imag[layer_index], label='Rel. Diff')
+                    rel_diff_imag = np.divide(
+                        n_fit_imag[layer_index] - n_imag[layer_index],
+                        n_imag[layer_index],
+                        out=np.full_like(n_imag[layer_index], np.nan, dtype=float),
+                        where=n_imag[layer_index] != 0,
+                    )
+                    ax[2, 1].plot(wn, rel_diff_imag, label='Rel. Diff')
                     # Title
                     ax[0, 0].set_title('n1 (real)')
                     ax[0, 1].set_title('n1 (imag)')

@@ -49,7 +49,7 @@ if ls outputs/case1/figures/p_init_deviation_pairs.csv outputs/case2/figures/p_i
     ${PYTHON} -m research.analysis.init_spread
     ${PYTHON} -m research.analysis.trf_init_vs_final
 else
-    step "NOT BUILT: Fig. S9 (TRF initialisations) needs outputs/case{1,2}/figures/p_init_deviation_pairs.csv; run step 5 of docs/reproduce.md"
+    step "NOT BUILT: Fig. S9 (TRF initialisations) needs outputs/case{1,2}/figures/p_init_deviation_pairs.csv; see 'Supplementary figures (optional)' in docs/reproduce.md"
 fi
 # MAPE per seed of both use cases, once both have their runs and TRF results
 if [ "${USECASE}" = 2 ] && ls outputs/case1/outputs/loss_lma_noisy10 > /dev/null 2>&1; then
